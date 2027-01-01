@@ -12,6 +12,8 @@ import { useCodePreview } from './useCodePreview';
 import './index.less';
 
 export interface CodePreviewProps extends SplitProps {
+  /** Stack the editor below the preview with 'vertical'. Takes precedence over mode. */
+  direction?: SplitProps['mode'];
   prefixCls?: string;
   style?: React.CSSProperties;
   /**
@@ -110,8 +112,12 @@ const CodePreview = React.forwardRef<CodePreviewRef, CodePreviewProps>((props, r
     noScroll = false,
     bgWhite = false,
     sourceState,
+    mode,
+    direction = mode,
     ...otherProps
   } = props;
+  const vertical = direction === 'vertical';
+  const dimension = vertical ? 'height' : 'width';
   const {
     playerId,
     setDemoDom,
@@ -199,11 +205,18 @@ const CodePreview = React.forwardRef<CodePreviewRef, CodePreviewProps>((props, r
     setFullScreen(!fullScreen);
     document.body.style.overflow = !fullScreen ? 'hidden' : 'inherit';
     if (!fullScreen && demoRef.current) {
-      demoRef.current.style.maxWidth = 'inherit';
+      demoRef.current.style[vertical ? 'maxHeight' : 'maxWidth'] = 'inherit';
     }
   };
   return (
-    <Split data-color-mode={theme} visiable={visiable} className={cls} style={{ flex: 1, ...style }} {...otherProps}>
+    <Split
+      data-color-mode={theme}
+      mode={direction}
+      visiable={visiable}
+      className={cls}
+      style={{ flex: 1, ...style }}
+      {...otherProps}
+    >
       {!onlyEdit && (
         <div
           className={[
@@ -217,7 +230,7 @@ const CodePreview = React.forwardRef<CodePreviewRef, CodePreviewProps>((props, r
           style={{
             flex: 1,
             display: !noPreview ? 'unset' : 'none',
-            ...(width === 1 ? { width: '100%' } : {}),
+            ...(width === 1 ? { [dimension]: '100%' } : {}),
           }}
         >
           <ErrorMessage message={errorMessage} />
@@ -228,7 +241,7 @@ const CodePreview = React.forwardRef<CodePreviewRef, CodePreviewProps>((props, r
         </div>
       )}
       {(!noCode || onlyEdit) && (
-        <div ref={demoRef} style={{ overflow: 'hidden', width: onlyEdit ? '100%' : width }}>
+        <div ref={demoRef} style={{ overflow: 'hidden', [dimension]: onlyEdit ? '100%' : width }}>
           {(showEdit || onlyEdit) && (
             <CodeMirror
               value={(code || '').replace(/\n$/, '')}
@@ -244,7 +257,7 @@ const CodePreview = React.forwardRef<CodePreviewRef, CodePreviewProps>((props, r
         </div>
       )}
       {!isOneItem && !(noCode && noPreview) && !onlyEdit && (
-        <div style={{ flex: 1, width: 29 }} className={`${prefixCls}-bar`}>
+        <div style={vertical ? { flex: '0 0 29px' } : { flex: 1, width: 29 }} className={`${prefixCls}-bar`}>
           <ThirdPartyButton prefixCls={prefixCls} codePenOption={codePenOption} codeSandboxOption={codeSandboxOption} />
           <div className={`${prefixCls}-bar-btn`} onClick={onSwitchSource}>
             {width === 1 ? btnText : btnHideText}

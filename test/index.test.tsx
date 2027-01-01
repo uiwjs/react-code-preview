@@ -3,6 +3,16 @@ import TestRenderer from 'react-test-renderer';
 import CodePreview from '../';
 
 describe('<CodePreview />', () => {
+  it('stacks the editor below the preview without forwarding direction to the DOM', () => {
+    const component = TestRenderer.create(<CodePreview direction="vertical" />);
+    const container = component.root.findAllByType('div')[0];
+    expect(container.props.className).toContain('w-split-vertical');
+    expect(container.props.direction).toBeUndefined();
+    const panes = component.root.findAllByProps({ className: 'w-split-pane' });
+    expect(panes[0].props.style.height).toBe(1);
+    expect(panes[0].props.style.width).toBeUndefined();
+  });
+
   it('Should output a CodePreview', () => {
     const component = TestRenderer.create(<CodePreview />);
     let tree = component.toJSON();

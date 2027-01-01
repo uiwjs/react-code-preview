@@ -20,6 +20,23 @@
   &.w-split-horizontal > .w-split-bar {
     height: initial;
   }
+  &.w-split-vertical > .w-split-bar {
+    box-shadow: inset 0 1px 0 0 var(--color-code-preview-border), 0 1px 0 0 var(--color-code-preview-border) !important;
+  }
+  &.w-split-vertical &-bar {
+    writing-mode: horizontal-tb;
+    width: 100%;
+    max-width: none;
+    box-sizing: border-box;
+    padding: 0 8px;
+    box-shadow: inset 0 1px 0 0 var(--color-code-preview-border);
+    &-btn {
+      padding: 0;
+    }
+    &-iconbtns {
+      margin: 0 0 0 6px;
+    }
+  }
   > .w-split-bar {
     background-color: var(--color-code-preview-bg) !important;
     box-shadow: inset 1px 0 0 0 var(--color-code-preview-border), 1px 0 0 0 var(--color-code-preview-border) !important;
