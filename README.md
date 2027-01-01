@@ -111,8 +111,15 @@ export default function App() {
 
 ### Props
 
+Use `direction="vertical"` to place the editor below the preview. Give the container a height so the panes can share it. The default layout is horizontal. If both `direction` and `mode` are provided, `direction` takes precedence.
+
+```jsx
+<CodePreview code={code} direction="vertical" sourceState="shown" style={{ height: 400 }} />
+```
+
 ```typescript
 interface CodePreviewProps extends SplitProps {
+  direction?: 'horizontal' | 'vertical';
   prefixCls?: string;
   style?: React.CSSProperties;
   /**
